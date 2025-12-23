@@ -4,7 +4,7 @@ import logging
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -18,6 +18,7 @@ from src.middleware import (
     general_exception_handler,
     RequestLoggingMiddleware,
 )
+from src.middleware.auth_middleware import get_api_key
 
 # Configure logging
 logging.basicConfig(
@@ -84,8 +85,8 @@ app.add_exception_handler(RequestValidationError, validation_exception_handler)
 app.add_exception_handler(Exception, general_exception_handler)
 
 # Register routers
-app.include_router(tools_router)
-app.include_router(resources_router)
+app.include_router(tools_router, dependencies=[Depends(get_api_key)])
+app.include_router(resources_router, dependencies=[Depends(get_api_key)])
 
 
 @app.get("/")

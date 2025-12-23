@@ -1,6 +1,16 @@
 # Splunk MCP Bridge
 
-A REST API bridge service that enables Power Automate Desktop (PAD) to communicate with Splunk MCP Server by translating REST API calls to MCP protocol messages.
+**Splunk MCP Bridge** is a specialized middleware designed to enable **Power Automate Desktop (PAD)** to communicate securely with a Splunk MCP Server. 
+
+While the Model Context Protocol (MCP) typically requires complex, streaming-capable clients, this bridge exposes a standard REST API that PAD can easily consume via its "Invoke HTTP Request" action. It translates these synchronous HTTP requests into the persistent, asynchronous JSON-RPC protocol required by Splunk.
+
+**Key Capabilities:**
+*   **Bridge the Gap**: Connects legacy RPA tools (PAD) to modern MCP servers.
+*   **Run Splunk Searches**: Execute SPL queries (`run_splunk_query`) directly from your desktop flows.
+*   **Access Resources**: Retrieve Splunk knowledge objects and metadata via simple REST endpoints.
+*   **Secure Proxy**: Runs locally or on-premise, handling authentication and protocol translation transparently.
+
+> **Note**: This project is currently optimized and tested specifically for **Power Automate Desktop** use cases.
 
 ## Architecture
 
@@ -33,7 +43,7 @@ The bridge service acts as a translator between:
 
 1. **Clone or navigate to the project directory**:
    ```bash
-   cd c:\Users\tu.trandinh\Documents\Code\splunk\Splunk_MCP_Bridge
+   cd splunk-mcp-bridge
    ```
 
 2. **Create a virtual environment** (recommended):

@@ -1,6 +1,6 @@
 """Configuration management for Splunk MCP Bridge."""
 
-from typing import List
+from typing import List, Optional
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -27,14 +27,11 @@ class Settings(BaseSettings):
         default="",
         description="Splunk MCP Authentication Token (Bearer)",
     )
-    splunk_mcp_server_timeout: int = Field(
-        default=30,
-        description="Timeout for MCP server requests in seconds",
-    )
-    splunk_mcp_server_verify_ssl: bool = Field(
-        default=True,
-        description="Verify SSL certificates for MCP server",
-    )
+    splunk_mcp_server_timeout: int = Field(default=30, description="MCP server request timeout in seconds")
+    splunk_mcp_server_verify_ssl: bool = Field(default=True, description="Verify SSL certificate for MCP server")
+    
+    # Bridge Security Configuration
+    bridge_api_key: Optional[str] = Field(default=None, description="API Key for securing bridge endpoints")
 
     # Logging Configuration
     log_level: str = Field(default="INFO", description="Logging level")
